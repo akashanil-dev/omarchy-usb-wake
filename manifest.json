@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.akashanil-dev.usb-wake",
+  "name": "USB Wake",
+  "version": "1.0.0",
+  "author": "Akash A",
+  "license": "MIT",
+  "description": "Choose which USB devices can wake your laptop with the lid closed. Restore their previous settings when you open it.",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "UsbWake.qml" },
+  "barWidget": {
+    "displayName": "USB Wake",
+    "description": "Manage closed-lid wake permissions for individual USB devices.",
+    "category": "System",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}

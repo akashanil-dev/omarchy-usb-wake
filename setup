@@ -1,0 +1,33 @@
+#!/usr/bin/bash
+# Run from the checked-out plugin directory after reviewing the helper and unit.
+set -euo pipefail
+export PATH=/usr/bin
+cd -- "$(dirname -- "$(realpath -- "$0")")"
+unit=omarchy-usb-wake.service
+service=/etc/systemd/system/$unit
+helper=/usr/lib/systemd/system-sleep/omarchy-usb-wake
+[[ $EUID == 0 ]] || { echo "Run sudo ./setup install or sudo ./setup remove"; exit 1; }
+case ${1:-} in
+  install)
+    compgen -G '/proc/acpi/button/lid/*/state' >/dev/null || { echo "No supported ACPI lid"; exit 1; }
+    grep -qx 'Lid Switch' /sys/class/input/event*/device/name || { echo "No lid switch"; exit 1; }
+    if systemctl is-active --quiet "$unit"; then systemctl stop "$unit"; fi
+    install -m 0755 -o root -g root usb_wake.py "$helper"
+    install -m 0644 -o root -g root "$unit" "$service"
+    systemctl daemon-reload
+    systemctl enable --now "$unit"
+    sleep 1
+    systemctl is-active --quiet "$unit" || { echo "Check journalctl -u $unit"; exit 1; }
+    echo "USB Wake is ready. Open the bar widget to choose devices."
+    ;;
+  remove)
+    systemctl disable --now "$unit"
+    "$helper" restore
+    rm -- "$helper" "$service"
+    systemctl daemon-reload
+    for path in /etc/omarchy-usb-wake.json /run/omarchy-usb-wake.json /run/omarchy-usb-wake.lock; do
+      if [[ -f $path ]]; then rm -- "$path"; fi
+    done
+    ;;
+  *) echo "Expected install or remove"; exit 2 ;;
+esac

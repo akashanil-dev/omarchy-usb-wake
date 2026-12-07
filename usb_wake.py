@@ -189,7 +189,9 @@ def main(args):
     if len(args) == 2 and args[0] == 'set' and len(args[1]) <= 32000:
         return apply('set', json.loads(args[1]))
     if len(args) == 2 and args[0] in ('pre', 'post'):
-        return apply(args[0])
+        if subprocess.run(['/usr/bin/systemctl', 'is-active', '--quiet', UNIT], timeout=5).returncode == 0:
+            apply(args[0])
+        return
     if args == ['restore']:
         return apply('restore')
     raise SystemExit('Expected status, set, watch, restore, pre or post')
