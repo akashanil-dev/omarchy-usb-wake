@@ -2,6 +2,8 @@
 
 Choose which USB devices can wake your Omarchy laptop while the lid is closed. For example, block a wireless mouse receiver in your bag and let a keyboard wake your docked laptop. When you open the lid, USB Wake restores each device’s previous wake setting.
 
+![USB Wake panel with example devices and closed-lid rules](preview.png)
+
 ## Installation
 
 Requires Omarchy 4.6 with Quickshell, Python 3, systemd, polkit with a desktop authentication agent, and a laptop with a Linux ACPI lid switch. The setup script uses Bash, coreutils and grep. No pip packages or network services are needed.
