@@ -1,0 +1,19 @@
+[Unit]
+Description=USB Wake lid switch and USB hotplug monitor
+After=systemd-udevd.service
+
+[Service]
+ExecStart=/usr/lib/systemd/system-sleep/omarchy-usb-wake watch
+ExecStopPost=/usr/lib/systemd/system-sleep/omarchy-usb-wake restore
+Restart=on-failure
+RestartSec=10
+ProtectHome=yes
+ProtectSystem=full
+PrivateTmp=yes
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_NETLINK AF_UNIX
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
